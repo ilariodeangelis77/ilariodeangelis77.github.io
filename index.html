@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilario De Angelis · Project pages</title>
+<meta name="description" content="Quick links to the web pages of Ilario De Angelis's projects.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9; --card: #ffffff; --text: #16181d; --muted: #5b6270;
+    --line: #dfe2e8; --accent: #2457d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216; --card: #181b21; --text: #e9ebf0; --muted: #a0a7b5;
+      --line: #2a2f39; --accent: #86a8ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px; }
+  h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+  .lead { margin: 6px 0 28px; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  a {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center;
+    padding: 18px 20px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; color: inherit; text-decoration: none;
+  }
+  a:hover, a:focus-visible { border-color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .name { font-weight: 600; font-size: 1.1rem; color: var(--accent); }
+  .desc { grid-column: 1; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
+  .go { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ilario De Angelis</h1>
+  <p class="lead">Project pages. Pick one to open it.</p>
+
+  <!-- This list is the fallback. The script below refreshes it from GitHub. -->
+  <ul id="pages">
+    <li><a href="/lightalarm-fdroid/"><span class="name">LightAlarm F-Droid repo</span><span class="desc">Personal F-Droid repository for the LightAlarm sunrise alarm app</span><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="/a55-games-rebuilt/"><span class="name">A55 Games</span><span class="desc">Siemens A55 built-in games (Move the box, Wacko, Balloon Shooter, Stack Attack) reverse-engineered from the C166 firmware and rebuilt for the browser</span><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="/telegram-media-archive/"><span class="name">Archivio Telegram</span><span class="desc">Archivio navigabile di film, libri, musica, immagini, chat e documenti raccolti su Telegram.</span><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="/cinchro-inter/"><span class="name">Cinchro Inter</span><span class="desc">A lightweight, unofficial tile puzzle editor: browse images, move characters, and paint tiles.</span><span class="go" aria-hidden="true">→</span></a></li>
+    <li><a href="/actionbutton-net-archive/"><span class="name">action button dot net</span><span class="desc">Local mirror of the archived actionbutton.net website.</span><span class="go" aria-hidden="true">→</span></a></li>
+  </ul>
+</main>
+
+<script>
+(function () {
+  var USER = "ilariodeangelis77";
+  var SELF = USER + ".github.io";
+
+  // Nicer names for known projects. A new project shows its repository name.
+  var TITLES = {
+    "lightalarm-fdroid": "LightAlarm F-Droid repo",
+    "a55-games-rebuilt": "A55 Games",
+    "telegram-media-archive": "Archivio Telegram",
+    "cinchro-inter": "Cinchro Inter",
+    "actionbutton-net-archive": "action button dot net"
+  };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function card(repo) {
+    var a = el("a");
+    a.href = "/" + encodeURIComponent(repo.name) + "/";
+    a.appendChild(el("span", "name", TITLES[repo.name] || repo.name));
+    if (repo.description) a.appendChild(el("span", "desc", repo.description));
+    var go = el("span", "go", "→");
+    go.setAttribute("aria-hidden", "true");
+    a.appendChild(go);
+    var li = el("li");
+    li.appendChild(a);
+    return li;
+  }
+
+  fetch("https://api.github.com/users/" + USER + "/repos?per_page=100&sort=pushed")
+    .then(function (res) {
+      if (!res.ok) throw new Error("GitHub API " + res.status);
+      return res.json();
+    })
+    .then(function (repos) {
+      var withPages = repos.filter(function (r) {
+        return r.has_pages && r.name.toLowerCase() !== SELF;
+      });
+      if (!withPages.length) return;
+      var list = document.getElementById("pages");
+      list.replaceChildren.apply(list, withPages.map(card));
+    })
+    .catch(function () { /* keep the fallback list */ });
+})();
+</script>
+</body>
+</html>

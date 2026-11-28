@@ -3,69 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ilario De Angelis · Project pages</title>
-<meta name="description" content="Quick links to the web pages of Ilario De Angelis's projects.">
+<title>Ilario De Angelis · Projects</title>
+<meta name="description" content="Web pages of Ilario De Angelis's projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c2452d'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23fff'%3EID%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f6f7f9; --card: #ffffff; --text: #16181d; --muted: #5b6270;
-    --line: #dfe2e8; --accent: #2457d6;
+    --paper: #f3eee4; --ink: #201c17; --soft: #6a6156; --rule: #d6cdbd;
+    --accent: #b23a23; --frame: #fffdf8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #101216; --card: #181b21; --text: #e9ebf0; --muted: #a0a7b5;
-      --line: #2a2f39; --accent: #86a8ff;
+      --paper: #181613; --ink: #ece5d8; --soft: #a59c8d; --rule: #38332c;
+      --accent: #f0795c; --frame: #23201c;
     }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.55 var(--serif);
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px; }
-  h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
-  .lead { margin: 6px 0 28px; color: var(--muted); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  a {
-    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center;
-    padding: 18px 20px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; color: inherit; text-decoration: none;
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header { padding: 72px 0 28px; border-bottom: 3px double var(--rule); }
+  h1 {
+    margin: 0; font-weight: 400; letter-spacing: -.02em; line-height: .98;
+    font-size: clamp(2.8rem, 8vw, 5.4rem);
   }
-  a:hover, a:focus-visible { border-color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .name { font-weight: 600; font-size: 1.1rem; color: var(--accent); }
-  .desc { grid-column: 1; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
-  .go { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); }
+  h1 em { color: var(--accent); }
+  header p { margin: 18px 0 0; color: var(--soft); font-size: 1.15rem; font-style: italic; }
+
+  ul {
+    list-style: none; margin: 0; padding: 40px 0 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px;
+  }
+  a { display: block; color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+
+  .shot {
+    display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden;
+    padding: 8px; background: var(--frame); border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 10px 28px -18px rgb(0 0 0 / .45);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot b { font-weight: 400; font-style: italic; font-size: 6rem; color: var(--accent); }
+  a:hover .shot, a:focus-visible .shot {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 22px 38px -20px rgb(0 0 0 / .55);
+  }
+
+  h2 { margin: 18px 0 4px; font-weight: 400; font-size: 1.7rem; line-height: 1.2; }
+  a:hover h2, a:focus-visible h2 { color: var(--accent); }
+  .text p { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+  .path { display: block; margin-top: 10px; font: .78rem var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+
+  /* The first project gets the full width. */
+  li:first-child { grid-column: 1 / -1; padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
+  li:first-child a { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 36px; align-items: center; }
+  li:first-child h2 { margin-top: 0; font-size: 2.5rem; }
+
+  @media (max-width: 720px) {
+    header { padding-top: 44px; }
+    ul { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    li:first-child a { display: block; }
+    li:first-child h2 { margin-top: 18px; font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot { transition: none; }
+    a:hover .shot, a:focus-visible .shot { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Ilario De Angelis</h1>
-  <p class="lead">Project pages. Pick one to open it.</p>
+<div class="wrap">
+  <header>
+    <h1>Ilario <em>De Angelis</em></h1>
+    <p>Things I've put on the web. Pick one and go straight in.</p>
+  </header>
 
-  <!-- This list is the fallback. The script below refreshes it from GitHub. -->
-  <ul id="pages">
-    <li><a href="/lightalarm-fdroid/"><span class="name">LightAlarm F-Droid repo</span><span class="desc">Personal F-Droid repository for the LightAlarm sunrise alarm app</span><span class="go" aria-hidden="true">→</span></a></li>
-    <li><a href="/a55-games-rebuilt/"><span class="name">A55 Games</span><span class="desc">Siemens A55 built-in games (Move the box, Wacko, Balloon Shooter, Stack Attack) reverse-engineered from the C166 firmware and rebuilt for the browser</span><span class="go" aria-hidden="true">→</span></a></li>
-    <li><a href="/telegram-media-archive/"><span class="name">Archivio Telegram</span><span class="desc">Archivio navigabile di film, libri, musica, immagini, chat e documenti raccolti su Telegram.</span><span class="go" aria-hidden="true">→</span></a></li>
-    <li><a href="/cinchro-inter/"><span class="name">Cinchro Inter</span><span class="desc">A lightweight, unofficial tile puzzle editor: browse images, move characters, and paint tiles.</span><span class="go" aria-hidden="true">→</span></a></li>
-    <li><a href="/actionbutton-net-archive/"><span class="name">action button dot net</span><span class="desc">Local mirror of the archived actionbutton.net website.</span><span class="go" aria-hidden="true">→</span></a></li>
-  </ul>
-</main>
+  <main>
+    <ul id="pages">
+      <li data-repo="a55-games-rebuilt">
+        <a href="/a55-games-rebuilt/">
+          <span class="shot"><img src="thumbs/a55-games-rebuilt.jpg" width="960" height="600" alt=""></span>
+          <div class="text">
+            <h2>A55 Games</h2>
+            <p>The games built into the Siemens A55, reverse-engineered from its firmware and playable in the browser.</p>
+            <span class="path">/a55-games-rebuilt</span>
+          </div>
+        </a>
+      </li>
+      <li data-repo="cinchro-inter">
+        <a href="/cinchro-inter/">
+          <span class="shot"><img src="thumbs/cinchro-inter.jpg" width="960" height="600" alt=""></span>
+          <div class="text">
+            <h2>Cinchro Inter</h2>
+            <p>An unofficial tile puzzle editor: browse images, move characters, paint tiles.</p>
+            <span class="path">/cinchro-inter</span>
+          </div>
+        </a>
+      </li>
+      <li data-repo="lightalarm-fdroid">
+        <a href="/lightalarm-fdroid/">
+          <span class="shot"><img src="thumbs/lightalarm-fdroid.jpg" width="960" height="600" alt=""></span>
+          <div class="text">
+            <h2>LightAlarm</h2>
+            <p>My F-Droid repository for the LightAlarm sunrise alarm app.</p>
+            <span class="path">/lightalarm-fdroid</span>
+          </div>
+        </a>
+      </li>
+      <li data-repo="telegram-media-archive">
+        <a href="/telegram-media-archive/">
+          <span class="shot"><img src="thumbs/telegram-media-archive.jpg" width="960" height="600" alt=""></span>
+          <div class="text">
+            <h2>Archivio Telegram</h2>
+            <p lang="it">Film, libri, musica, immagini, chat e documenti raccolti su Telegram, da esplorare.</p>
+            <span class="path">/telegram-media-archive</span>
+          </div>
+        </a>
+      </li>
+      <li data-repo="actionbutton-net-archive">
+        <a href="/actionbutton-net-archive/">
+          <span class="shot"><img src="thumbs/actionbutton-net-archive.jpg" width="960" height="600" alt=""></span>
+          <div class="text">
+            <h2>action button dot net</h2>
+            <p>A mirror of the archived actionbutton.net website.</p>
+            <span class="path">/actionbutton-net-archive</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </main>
+</div>
 
 <script>
+/* Keeps the list in step with GitHub: adds new Pages sites, drops removed ones. */
 (function () {
   var USER = "ilariodeangelis77";
   var SELF = USER + ".github.io";
-
-  // Nicer names for known projects. A new project shows its repository name.
-  var TITLES = {
-    "lightalarm-fdroid": "LightAlarm F-Droid repo",
-    "a55-games-rebuilt": "A55 Games",
-    "telegram-media-archive": "Archivio Telegram",
-    "cinchro-inter": "Cinchro Inter",
-    "actionbutton-net-archive": "action button dot net"
-  };
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -75,14 +154,19 @@
   }
 
   function card(repo) {
+    var li = el("li");
+    li.dataset.repo = repo.name;
     var a = el("a");
     a.href = "/" + encodeURIComponent(repo.name) + "/";
-    a.appendChild(el("span", "name", TITLES[repo.name] || repo.name));
-    if (repo.description) a.appendChild(el("span", "desc", repo.description));
-    var go = el("span", "go", "→");
-    go.setAttribute("aria-hidden", "true");
-    a.appendChild(go);
-    var li = el("li");
+    var shot = el("span", "shot");
+    var initial = el("b", "", repo.name.charAt(0).toUpperCase());
+    initial.setAttribute("aria-hidden", "true");
+    shot.appendChild(initial);
+    var text = el("div", "text");
+    text.appendChild(el("h2", "", repo.name));
+    if (repo.description) text.appendChild(el("p", "", repo.description));
+    text.appendChild(el("span", "path", "/" + repo.name));
+    a.append(shot, text);
     li.appendChild(a);
     return li;
   }
@@ -93,14 +177,22 @@
       return res.json();
     })
     .then(function (repos) {
-      var withPages = repos.filter(function (r) {
+      var live = repos.filter(function (r) {
         return r.has_pages && r.name.toLowerCase() !== SELF;
       });
-      if (!withPages.length) return;
+      if (!live.length) return;
       var list = document.getElementById("pages");
-      list.replaceChildren.apply(list, withPages.map(card));
+      var names = live.map(function (r) { return r.name; });
+      var shown = [];
+      Array.from(list.children).forEach(function (li) {
+        if (names.indexOf(li.dataset.repo) === -1) li.remove();
+        else shown.push(li.dataset.repo);
+      });
+      live.forEach(function (r) {
+        if (shown.indexOf(r.name) === -1) list.appendChild(card(r));
+      });
     })
-    .catch(function () { /* keep the fallback list */ });
+    .catch(function () { /* keep the built-in list */ });
 })();
 </script>
 </body>
